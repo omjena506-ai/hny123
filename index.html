@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A New Year For You ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: #21000e;
+    color: white;
+}
+
+.slide {
+    display: none;
+    position: absolute;
+    inset: 0;
+    min-height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.slide.active {
+    display: flex;
+    animation: fadeIn .8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.background {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, #700d31, #310015 70%);
+    z-index: -1;
+}
+
+.background:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, #17000b 100%);
+}
+
+.rose {
+    position: fixed;
+    top: -60px;
+    pointer-events: none;
+    z-index: 1;
+    animation: falling linear forwards;
+    opacity: .8;
+}
+
+@keyframes falling {
+    0% {
+        transform: translateY(-10vh) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: .9; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.first-content {
+    position: relative;
+    z-index: 3;
+    max-width: 650px;
+}
+
+.rose-frame {
+    font-size: clamp(23px, 5vw, 38px);
+    letter-spacing: 8px;
+    margin-bottom: 22px;
+    text-shadow: 0 0 15px #ff477c;
+}
+
+.small-heading {
+    color: #ffb2c7;
+    font-size: 15px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.main-heading {
+    font-size: clamp(38px, 8vw, 75px);
+    color: #fff0f5;
+    line-height: 1.2;
+    text-shadow: 0 0 25px #ff477c;
+}
+
+.year {
+    color: #ff86aa;
+    font-size: clamp(55px, 10vw, 95px);
+    font-weight: bold;
+    text-shadow: 0 0 30px #ff174d;
+    margin: 8px 0 20px;
+}
+
+.wish {
+    font-size: clamp(16px, 3vw, 20px);
+    color: #ffdce7;
+    line-height: 1.9;
+    max-width: 550px;
+    margin: auto;
+}
+
+.heart-divider {
+    color: #ff779b;
+    font-size: 24px;
+    margin: 25px 0;
+    letter-spacing: 8px;
+}
+
+.next-button {
+    background: #fff7f9;
+    color: #9e1744;
+    border: 1px solid #ffb4c9;
+    padding: 16px 45px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff6d95;
+    transition: .3s;
+}
+
+.next-button:hover {
+    transform: scale(1.08);
+    background: #ffdce7;
+}
+
+.click-text {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #ffc1d3;
+}
+
+/* SECOND SLIDE */
+.second-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.second-heading {
+    font-size: clamp(26px, 5vw, 42px);
+    color: #ffc0d2;
+    margin-bottom: 12px;
+}
+
+.second-subtitle {
+    color: #ffe1e9;
+    margin-bottom: 60px;
+    font-size: 15px;
+}
+
+/* ENVELOPE */
+.envelope-area {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    perspective: 1000px;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background: #c63c65;
+    border-radius: 5px;
+    box-shadow: 0 10px 40px #0009;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-left: 150px solid #e85c83;
+    border-right: 150px solid #e85c83;
+    border-top: 100px solid transparent;
+    border-bottom: 100px solid #d74772;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #ff8eaa;
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 5;
+}
+
+.seal {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #8e103b;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    z-index: 6;
+    box-shadow: 0 0 20px #ffb0c5;
+    transition: .3s;
+}
+
+.open-button {
+    position: absolute;
+    top: 118px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    background: #fff5f7;
+    color: #a21b48;
+    border: 0;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ffb4c9;
+    white-space: nowrap;
+}
+
+/* LOVE LETTER */
+.letter {
+    position: absolute;
+    width: 270px;
+    height: 340px;
+    background: #fff4ed;
+    color: #70223b;
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+    padding: 24px 20px;
+    border-radius: 7px;
+    overflow-y: auto;
+    text-align: center;
+    z-index: 2;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(.95);
+    transition: transform 1.2s ease, opacity .35s ease, visibility .35s;
+    box-shadow: 0 0 25px #0007;
+    pointer-events: none;
+}
+
+.letter h2 {
+    color: #b51d50;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 13px;
+}
+
+.signature {
+    color: #b51d50;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.envelope-area.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-area.open .seal {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.envelope-area.open .letter {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 7;
+    pointer-events: auto;
+}
+
+.envelope-area.open .open-button {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope-hint {
+    margin-top: 45px;
+    color: #ffd4df;
+    font-size: 15px;
+}
+
+.back-button {
+    margin-top: 35px;
+    background: transparent;
+    border: 1px solid #ff9bb8;
+    color: #ffc6d6;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+@media(max-height: 700px) {
+    .second-subtitle {
+        margin-bottom: 35px;
+    }
+
+    .envelope-area {
+        transform: scale(.85);
+    }
+
+    .envelope-hint {
+        margin-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= FIRST SLIDE ================= -->
+<section class="slide active" id="slide1">
+    <div class="background"></div>
+    <div class="first-content">
+        <div class="rose-frame"></div>
+
+        <div class="small-heading">
+            A little wish from my heart
+        </div>
+
+        <!-- CHANGE YOUR MAIN HEADING HERE -->
+        <h1 class="main-heading">Happy New Year</h1>
+
+        <!-- CHANGE THE YEAR HERE -->
+        <div class="year">2027</div>
+
+        <!-- CHANGE YOUR FIRST SLIDE MESSAGE HERE -->
+        <p class="wish">
+            May this year bring you a thousand reasons to smile,
+            countless beautiful moments, and a heart full of happiness.
+            Sending you warmth, endless love and the sweetest wishes.
+        </p>
+
+        <div class="heart-divider"> ❤️ </div>
+
+        <button type="button" class="next-button" onclick="nextSlide()">
+            NEXT
+        </button>
+
+        <p class="click-text">
+            Click here for a little surprise...
+        </p>
+
+        <div class="rose-frame" style="margin-top:30px"></div>
+    </div>
+</section>
+
+<!-- ================= SECOND SLIDE ================= -->
+<section class="slide" id="slide2">
+    <div class="background"></div>
+    <div class="second-content">
+        <!-- CHANGE YOUR SECOND SLIDE HEADING HERE -->
+        <h2 class="second-heading">
+            A Letter For You 💌
+        </h2>
+
+        <p class="second-subtitle">
+            Some feelings are better written than spoken...
+        </p>
+
+        <!-- ENVELOPE -->
+        <div class="envelope-area" id="envelope">
+            <div class="envelope">
+                <!-- CHANGE YOUR LOVE LETTER BELOW -->
+                <div class="letter" id="loveLetter">
+                    <h2>ishuu..</h2>
+
+                    <p>
+                        It was 20th of june ig i texted you on instagram
+                        &amp; i think it was my best thing i ever did.
+                        It was 7th of august when things got changed.
+                    </p>
+
+                    <p>
+                        unexpectedly you came and become every thing.
+                        thnak you for every thing you did to me. you
+                        bring the smile on my face,taught me liveness.
+                    </p>
+
+                    <p>
+                        since june to till every single day become memorable
+                        we fight,laugh,i flirt,every single moment i lived.
+                        the comfort to express, peace when you are arround.
+                    </p>
+
+                    <p>
+                        thank you so much for making my half of 2026 better.
+                        sorry for most of time being annoying but the way you
+                        handled me honestly i'll never gonna able to find someone
+                        like u. i thing god only created unique one that is you.
+                        even word will short to describe your importance
+                    </p>
+
+                    <p>
+                        i wish alway you keep smiling. every single day bring joy
+                        to you.
+                    </p>
+
+                    <p class="signature">
+                        With lots of love,
+                        <br>
+                        your senior ❤️
+                    </p>
+                </div>
+
+                <!-- ENVELOPE DESIGN -->
+                <div class="flap"></div>
+                <div class="envelope-front"></div>
+                <div class="seal">❤️</div>
+
+                <button type="button" class="open-button" onclick="openLetter()">
+                    OPEN 💌
+                </button>
+            </div>
+        </div>
+
+        <p class="envelope-hint" id="envelopeHint">
+            A little message is waiting for you...
+        </p>
+
+        <button type="button" class="back-button" onclick="previousSlide()">
+            ← Back to wishes
+        </button>
+    </div>
+</section>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+// Falling rose and flower animation
+const flowers = ["❤️", "🌸", "❤️"];
+
+function createRose() {
+    const rose = document.createElement("div");
+    rose.className = "rose";
+    rose.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (6 + Math.random() * 8) + "s";
+    rose.style.fontSize = (18 + Math.random() * 22) + "px";
+    document.body.appendChild(rose);
+    setTimeout(() => rose.remove(), 15000);
+}
+
+setInterval(createRose, 350);
+
+// Switch between slides
+function showSlide(id) {
+    document.querySelectorAll(".slide").forEach(slide => {
+        slide.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+}
+
+function nextSlide() {
+    showSlide("slide2");
+}
+
+function previousSlide() {
+    showSlide("slide1");
+}
+
+// Open and close the love letter
+let opened = false;
+
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+    const hint = document.getElementById("envelopeHint");
+
+    opened = !opened;
+    envelope.classList.toggle("open", opened);
+
+    hint.textContent = opened
+        ? "❤️ A little love, just for you ❤️"
+        : "A little message is waiting for you...";
+}
+</script>
+
+</body>
+</html>
